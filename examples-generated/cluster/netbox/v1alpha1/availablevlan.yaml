@@ -1,0 +1,33 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: AvailableVLAN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/availablevlan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    groupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-vlan
+    status: reserved
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VLANGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availablevlan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-vlan-group
+    vidRanges:
+    - end: 199
+      start: 100

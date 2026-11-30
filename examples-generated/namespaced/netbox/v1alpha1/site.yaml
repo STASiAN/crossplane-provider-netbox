@@ -1,0 +1,127 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: with_asn
+  name: with-asn
+  namespace: crossplane-system
+spec:
+  forProvider:
+    asnIdsRefs:
+    - name: test
+    description: test-description
+    facility: test-facility
+    groupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    latitude: 52.5
+    longitude: 13.4
+    name: test-site
+    physicalAddress: test-physical-address
+    regionIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    shippingAddress: test-shipping-address
+    slug: test-site
+    status: active
+    tags:
+    - ${netbox_tag.test.slug}
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    timezone: Europe/Berlin
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ASN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    asn: 65000
+    rirIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Region
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-region
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: RIR
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-rir
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: SiteGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site-group
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tag
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/site
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant

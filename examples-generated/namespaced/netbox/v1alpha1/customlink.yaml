@@ -1,0 +1,22 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: CustomLink
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/customlink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    buttonClass: blue
+    enabled: true
+    groupName: test-group
+    linkText: Open {{ object.name }}
+    linkUrl: https://example.com/test/{{ object.pk }}
+    name: test-custom-link
+    newWindow: true
+    objectTypes:
+    - dcim.device
+    - dcim.site
+    weight: 100

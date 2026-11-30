@@ -1,0 +1,170 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: WirelessLink
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    authCipher: aes
+    authPskSecretRef:
+      key: example-key
+      name: example-secret
+    authType: wpa-personal
+    description: test-description
+    distance: 1.5
+    distanceUnit: km
+    interfaceAIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test_a
+    interfaceBIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test_b
+    ssid: test-ssid
+    status: planned
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Device
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    deviceTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-device
+    roleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceInterface
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test_a
+  name: test-a
+  namespace: crossplane-system
+spec:
+  forProvider:
+    deviceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-device-interface-a
+    type: ieee802.11ax
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceInterface
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test_b
+  name: test-b
+  namespace: crossplane-system
+spec:
+  forProvider:
+    deviceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-device-interface-b
+    type: ieee802.11ax
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-device-role
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    model: test-device-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-manufacturer
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslink
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant

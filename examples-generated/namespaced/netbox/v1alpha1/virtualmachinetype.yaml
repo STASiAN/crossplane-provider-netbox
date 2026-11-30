@@ -1,0 +1,34 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VirtualMachineType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/virtualmachinetype
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    defaultMemory: 8192
+    defaultPlatformIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    defaultVcpus: 4
+    description: test-description
+    name: test-virtual-machine-type
+    slug: test-virtual-machine-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Platform
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachinetype
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-platform

@@ -1,0 +1,13 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: InventoryItemRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/inventoryitemrole
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    colorHex: 00ff00
+    description: test-description
+    name: test-inventory-item-role

@@ -1,0 +1,78 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: PowerFeed
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/powerfeed
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    amperage: 32
+    description: test-description
+    markConnected: true
+    maxUtilizationPercent: 75
+    name: test-power-feed
+    phase: three-phase
+    powerPanelIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    rackIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    status: active
+    supply: ac
+    type: primary
+    voltage: 230
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: PowerPanel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/powerfeed
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-power-panel
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Rack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/powerfeed
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-rack
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/powerfeed
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site

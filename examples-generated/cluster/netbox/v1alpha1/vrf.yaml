@@ -1,0 +1,63 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VRF
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/vrf
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    exportTargetIdsRefs:
+    - name: test_a
+    - name: test_b
+    importTargetIdsRefs:
+    - name: test_a
+    name: test-vrf
+    rd: "65000:1"
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RouteTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vrf
+  labels:
+    testing.upbound.io/example-name: test_a
+  name: test-a
+spec:
+  forProvider:
+    name: "65000:1"
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RouteTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vrf
+  labels:
+    testing.upbound.io/example-name: test_b
+  name: test-b
+spec:
+  forProvider:
+    name: "65000:2"
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vrf
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant

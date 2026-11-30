@@ -1,0 +1,76 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: FrontPortTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/frontporttemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    colorHex: ff0000
+    description: test-description
+    deviceTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    label: test-label
+    name: test-front-port-template
+    rearPortIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    rearPortPosition: 2
+    type: 8p8c
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/frontporttemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    model: test-device-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/frontporttemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-manufacturer
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: RearPortTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/frontporttemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    deviceTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-rear-port-template
+    positions: 4
+    type: 8p8c

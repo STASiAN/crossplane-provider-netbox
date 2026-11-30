@@ -1,0 +1,98 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VirtualMachineInterfacePrimaryMACAddress
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    macAddressIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    virtualMachineInterfaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    clusterTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-cluster
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ClusterType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-cluster-type
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: MACAddress
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    macAddress: "00:11:22:33:44:55"
+    virtualMachineInterfaceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VirtualMachine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    clusterIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-virtual-machine
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VirtualMachineInterface
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualmachineinterfaceprimarymacaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-interface
+    virtualMachineIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test

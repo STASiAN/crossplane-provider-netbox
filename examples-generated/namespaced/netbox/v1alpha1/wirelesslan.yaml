@@ -1,0 +1,92 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: WirelessLAN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/wirelesslan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    authCipher: aes
+    authPskSecretRef:
+      key: example-key
+      name: example-secret
+    authType: wpa-personal
+    description: test-description
+    groupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    ssid: test-ssid
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    vlanIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLAN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-vlan
+    vid: 100
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: WirelessLANGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/wirelesslan
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-wireless-lan-group

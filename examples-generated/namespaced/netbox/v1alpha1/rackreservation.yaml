@@ -1,0 +1,91 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: RackReservation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/rackreservation
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    rackIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    units:
+    - 1
+    - 2
+    - 3
+    userIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Rack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/rackreservation
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-rack
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/rackreservation
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/rackreservation
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/rackreservation
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    username: test-user

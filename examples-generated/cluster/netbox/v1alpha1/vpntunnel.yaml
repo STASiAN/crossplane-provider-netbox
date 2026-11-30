@@ -1,0 +1,49 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VPNTunnel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/vpntunnel
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    encapsulation: gre
+    name: test-vpn-tunnel
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    tunnelId: 42
+    vpnTunnelGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vpntunnel
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VPNTunnelGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vpntunnel
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-vpn-tunnel-group

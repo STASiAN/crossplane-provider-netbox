@@ -1,0 +1,65 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ContactAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/contactassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    contactIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    objectId: ${netbox_site.test.id}
+    objectType: dcim.site
+    priority: primary
+    roleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Contact
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/contactassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-contact
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ContactRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/contactassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-contact-role
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/contactassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site

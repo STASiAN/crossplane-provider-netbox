@@ -1,0 +1,68 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VirtualDisk
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/virtualdisk
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    name: test-virtual-disk
+    sizeMb: 20480
+    virtualMachineIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualdisk
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    clusterTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-cluster
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ClusterType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualdisk
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-cluster-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VirtualMachine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualdisk
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    clusterIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-virtual-machine

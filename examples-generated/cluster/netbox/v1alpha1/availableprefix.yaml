@@ -1,0 +1,48 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: AvailablePrefix
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/availableprefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    parentPrefixIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    prefixLength: 26
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Prefix
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableprefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    prefix: 192.0.2.0/24
+    status: container
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableprefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant

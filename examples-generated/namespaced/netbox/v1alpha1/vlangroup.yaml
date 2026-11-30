@@ -1,0 +1,36 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLANGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/vlangroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    name: test-vlan-group
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    vidRanges:
+    - end: 199
+      start: 100
+    - end: 399
+      start: 300
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vlangroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site

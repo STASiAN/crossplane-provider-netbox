@@ -1,0 +1,30 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Platform
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/platform
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-platform
+    slug: test-platform
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/platform
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-manufacturer

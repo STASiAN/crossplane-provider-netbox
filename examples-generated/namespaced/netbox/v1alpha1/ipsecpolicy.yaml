@@ -1,0 +1,32 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IPSecPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/ipsecpolicy
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    ipsecProposalIdsRefs:
+    - name: test
+    name: test-ipsec-policy
+    pfsGroup: 14
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IPSecProposal
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/ipsecpolicy
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    encryptionAlgorithm: aes-256-cbc
+    name: test-ipsec-proposal

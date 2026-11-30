@@ -1,0 +1,107 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Prefix
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    isPool: true
+    markUtilized: false
+    prefix: 192.0.2.0/24
+    roleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    vlanIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    vrfIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IPAMRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-ipam-role
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLAN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-vlan
+    vid: 100
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VRF
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/prefix
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-vrf

@@ -1,0 +1,13 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ContactRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/contactrole
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    name: test-contact-role

@@ -1,0 +1,36 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Token
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/token
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    enabled: true
+    expires: "2030-01-01T00:00:00.000Z"
+    userIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    writeEnabled: false
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/token
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    username: test-user

@@ -1,0 +1,85 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ConfigContext
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/configcontext
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    data: ${jsonencode({ ntp_servers = ["192.0.2.1", "192.0.2.2"] })}
+    description: test-description
+    deviceRoleIdsRefs:
+    - name: test
+    isActive: true
+    name: test-config-context
+    profileIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    siteIdsRefs:
+    - name: test
+    tagSlugs:
+    - ${netbox_tag.test.slug}
+    weight: 500
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ConfigContextProfile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/configcontext
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-config-context-profile
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/configcontext
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-device-role
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/configcontext
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/configcontext
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tag

@@ -1,0 +1,46 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/circuitprovider
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    asnIdsRefs:
+    - name: test
+    description: test-description
+    name: test-circuit-provider
+    slug: test-circuit-provider
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ASN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitprovider
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    asn: 65000
+    rirIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RIR
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitprovider
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-rir

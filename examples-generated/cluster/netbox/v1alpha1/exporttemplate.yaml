@@ -1,0 +1,21 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ExportTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/exporttemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    asAttachment: true
+    description: test-description
+    fileExtension: csv
+    fileName: test-file
+    mimeType: text/csv
+    name: test-export-template
+    objectTypes:
+    - dcim.device
+    templateCode: |-
+      {% for obj in queryset %}{{ obj.name }}
+      {% endfor %}

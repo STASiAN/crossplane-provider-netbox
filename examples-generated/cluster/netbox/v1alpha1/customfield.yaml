@@ -1,0 +1,24 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CustomField
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/customfield
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    default: ${jsonencode(5)}
+    description: test-description
+    filterLogic: exact
+    groupName: test-group
+    label: test-label
+    name: test_custom_field
+    objectTypes:
+    - dcim.device
+    - dcim.site
+    required: false
+    type: integer
+    validationMaximum: 100
+    validationMinimum: 1
+    weight: 100

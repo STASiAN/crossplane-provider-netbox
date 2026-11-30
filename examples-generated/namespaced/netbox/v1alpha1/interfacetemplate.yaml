@@ -1,0 +1,54 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: InterfaceTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/interfacetemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    deviceTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    label: test-label
+    mgmtOnly: true
+    name: test-interface-template
+    poeMode: pse
+    poeType: type1-ieee802.3af
+    type: 1000base-t
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/interfacetemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    model: test-device-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/interfacetemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-manufacturer

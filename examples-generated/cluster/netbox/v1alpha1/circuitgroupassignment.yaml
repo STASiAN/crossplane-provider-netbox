@@ -1,0 +1,78 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitGroupAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/circuitgroupassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    circuitGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    memberId: ${netbox_circuit.test.id}
+    memberType: circuits.circuit
+    priority: primary
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Circuit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitgroupassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    cid: test-cid
+    circuitProviderIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    circuitTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitgroupassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-circuit-group
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitgroupassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-circuit-provider
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitgroupassignment
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-circuit-type

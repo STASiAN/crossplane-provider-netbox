@@ -1,0 +1,32 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: CircuitProviderAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/circuitprovideraccount
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    account: test-account
+    circuitProviderIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    description: test-description
+    name: test-circuit-provider-account
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: CircuitProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/circuitprovideraccount
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-circuit-provider

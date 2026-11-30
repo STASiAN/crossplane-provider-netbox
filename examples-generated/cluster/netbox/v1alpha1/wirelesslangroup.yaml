@@ -1,0 +1,11 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: WirelessLANGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/wirelesslangroup
+  labels:
+    testing.upbound.io/example-name: test_a
+  name: test-a
+spec:
+  forProvider:
+    name: test-wireless-lan-group-parent

@@ -1,0 +1,56 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Permission
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/permission
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    actions:
+    - view
+    - add
+    constraints: ${jsonencode({ status = "active" })}
+    description: test-description
+    enabled: true
+    groupIdsRefs:
+    - name: test
+    name: test-permission
+    objectTypes:
+    - dcim.device
+    - dcim.site
+    userIdsRefs:
+    - name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/permission
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-group
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/permission
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    username: test-user

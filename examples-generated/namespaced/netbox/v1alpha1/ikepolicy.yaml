@@ -1,0 +1,36 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IKEPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/ikepolicy
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    ikeProposalIdsRefs:
+    - name: test
+    mode: main
+    name: test-ike-policy
+    presharedKey: test-preshared-key
+    version: 1
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IKEProposal
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/ikepolicy
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    authenticationMethod: preshared-keys
+    encryptionAlgorithm: aes-256-cbc
+    group: 14
+    name: test-ike-proposal

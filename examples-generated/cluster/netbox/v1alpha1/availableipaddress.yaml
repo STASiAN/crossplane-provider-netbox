@@ -1,0 +1,49 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: AvailableIPAddress
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/availableipaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    dnsName: test-host.example.com
+    prefixIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    role: vip
+    status: reserved
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Prefix
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableipaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    prefix: 192.0.2.0/24
+    status: active
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableipaddress
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant

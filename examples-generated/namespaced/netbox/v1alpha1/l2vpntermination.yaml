@@ -1,0 +1,49 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: L2VPNTermination
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/l2vpntermination
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    l2vpnIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    vlanIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: L2VPN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/l2vpntermination
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-l2vpn
+    type: vxlan
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLAN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/l2vpntermination
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-vlan
+    vid: 100

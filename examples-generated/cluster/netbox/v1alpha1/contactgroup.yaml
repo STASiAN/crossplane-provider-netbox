@@ -1,0 +1,12 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ContactGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/contactgroup
+  labels:
+    testing.upbound.io/example-name: test_a
+  name: test-a
+spec:
+  forProvider:
+    description: test-description
+    name: test-contact-group-a

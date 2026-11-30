@@ -1,0 +1,19 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: ConfigContextProfile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/configcontextprofile
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    name: test-config-context-profile
+    schema: |-
+      ${jsonencode({
+          properties = {
+            ntp_servers = { type = "array" }
+          }
+        })}

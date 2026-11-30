@@ -1,0 +1,13 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RackGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/rackgroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    name: test-rack-group
+    slug: test-rack-group

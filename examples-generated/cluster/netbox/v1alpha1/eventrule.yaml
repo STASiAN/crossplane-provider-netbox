@@ -1,0 +1,38 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: EventRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/eventrule
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    actionObjectId: ${netbox_webhook.test.id}
+    actionObjectType: extras.webhook
+    actionType: webhook
+    conditions: ${jsonencode({ attr = "status", value = "active" })}
+    description: test-description
+    enabled: true
+    eventTypes:
+    - object_created
+    - object_updated
+    name: test-event-rule
+    objectTypes:
+    - dcim.site
+    - dcim.device
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Webhook
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/eventrule
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-webhook
+    payloadUrl: https://example.com/test

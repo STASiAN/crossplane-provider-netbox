@@ -1,0 +1,33 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Contact
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/contact
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    address: test-address
+    description: test-description
+    email: test-contact@example.com
+    groupIdsRefs:
+    - name: test
+    link: https://example.com/test-contact
+    name: test-contact
+    phone: +1 555 0100
+    title: test-title
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ContactGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/contact
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-contact-group

@@ -1,0 +1,98 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: AvailableASN
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: to_site
+  name: to-site
+spec:
+  forProvider:
+    asnRangeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    description: test-description
+    roleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    siteIdsRefs:
+    - name: test
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ASNRange
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    end: 64521
+    name: test-asn-range
+    rirIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    slug: test-asn-range
+    start: 64512
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: IPAMRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-ipam-role
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RIR
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-rir
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/availableasn
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant

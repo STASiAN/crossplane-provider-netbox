@@ -1,0 +1,14 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VPNTunnelGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/vpntunnelgroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    name: test-vpn-tunnel-group
+    slug: test-vpn-tunnel-group

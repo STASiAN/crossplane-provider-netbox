@@ -1,0 +1,18 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: DataSource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/datasource
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    enabled: true
+    ignoreRules: '*.md'
+    name: test-data-source
+    parameters: ${jsonencode({ branch = "main" })}
+    sourceUrl: https://example.com/test.git
+    syncInterval: 1440
+    type: git

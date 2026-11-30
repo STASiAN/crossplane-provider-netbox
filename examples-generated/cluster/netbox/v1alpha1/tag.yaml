@@ -1,0 +1,14 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/tag
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    colorHex: "112233"
+    description: test-description
+    name: test-tag
+    slug: test-tag

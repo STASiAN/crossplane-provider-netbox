@@ -1,0 +1,101 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VirtualCircuit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    cid: test-cid
+    circuitProviderAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    circuitProviderNetworkIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    description: test-description
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    virtualCircuitTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-circuit-provider
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitProviderAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    account: test-account
+    circuitProviderIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: CircuitProviderNetwork
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    circuitProviderIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-circuit-provider-network
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VirtualCircuitType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/virtualcircuit
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-virtual-circuit-type

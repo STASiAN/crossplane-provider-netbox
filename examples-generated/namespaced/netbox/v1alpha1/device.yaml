@@ -1,0 +1,173 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Device
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    airflow: front-to-rear
+    assetTag: test-asset-tag
+    description: test-description
+    deviceTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    localContextData: ${jsonencode({ ntp = ["192.0.2.1"] })}
+    locationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-device
+    platformIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    rackFace: front
+    rackIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    rackPosition: 10
+    roleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    serial: test-serial
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-device-role
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    model: test-device-type
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Location
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-location
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-manufacturer
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Platform
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-platform
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Rack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    locationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    name: test-rack
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-tenant

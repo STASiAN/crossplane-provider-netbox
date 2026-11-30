@@ -1,0 +1,30 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VLANTranslationRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/vlantranslationrule
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    description: test-description
+    localVid: 100
+    remoteVid: 200
+    vlanTranslationPolicyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: VLANTranslationPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/vlantranslationrule
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-vlan-translation-policy

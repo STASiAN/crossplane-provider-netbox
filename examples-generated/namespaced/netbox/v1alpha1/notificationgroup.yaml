@@ -1,0 +1,50 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: NotificationGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/notificationgroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: test-description
+    groupIdsRefs:
+    - name: test
+    name: test-notification-group
+    userIdsRefs:
+    - name: test
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/notificationgroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-group
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/notificationgroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    username: test-user

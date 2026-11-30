@@ -1,0 +1,43 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: RackType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/racktype
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    descUnits: false
+    description: test-description
+    formFactor: 4-post-cabinet
+    manufacturerIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    maxWeight: 1500
+    model: test-rack-type
+    mountingDepth: 900
+    outerDepth: 1000
+    outerHeight: 2000
+    outerUnit: mm
+    outerWidth: 600
+    slug: test-rack-type
+    startingUnit: 1
+    uHeight: 42
+    weight: 120
+    weightUnit: kg
+    width: 19
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/racktype
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-manufacturer

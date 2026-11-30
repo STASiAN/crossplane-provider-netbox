@@ -1,0 +1,81 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    clusterGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    clusterTypeIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    description: test-description
+    name: test-cluster
+    siteIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    status: active
+    tenantIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ClusterGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-cluster-group
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ClusterType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-cluster-type
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-site
+
+---
+
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    name: test-tenant

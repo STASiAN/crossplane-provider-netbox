@@ -1,0 +1,18 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: ConfigTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/configtemplate
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    asAttachment: true
+    description: test-description
+    environmentParams: ${jsonencode({ trim_blocks = true })}
+    fileExtension: cfg
+    fileName: test-file
+    mimeType: text/x-config
+    name: test-config-template
+    templateCode: hostname {{ device.name }}

@@ -1,0 +1,36 @@
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: netbox/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    email: test@example.com
+    firstName: test-first-name
+    groupIdsRefs:
+    - name: test
+    isActive: true
+    lastName: test-last-name
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    username: test-user
+
+---
+
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: /v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: test-group
