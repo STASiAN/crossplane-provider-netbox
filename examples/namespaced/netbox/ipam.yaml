@@ -1,0 +1,144 @@
+# A tenant with a site, and a routed server network in it: VRF, VLAN and
+# prefix.
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  name: crossplane
+  namespace: default
+spec:
+  forProvider:
+    name: Crossplane
+    colorHex: 2196f3
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Tenant
+metadata:
+  name: acme
+  namespace: default
+spec:
+  forProvider:
+    name: ACME
+    description: ACME Corp
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  name: ams1
+  namespace: default
+spec:
+  forProvider:
+    name: AMS1
+    status: active
+    tenantIdRef:
+      name: acme
+    # Tags are assigned by slug and must exist.
+    tags:
+      - crossplane
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VRF
+metadata:
+  name: blue
+  namespace: default
+spec:
+  forProvider:
+    name: blue
+    rd: "65000:1"
+    tenantIdRef:
+      name: acme
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IPAMRole
+metadata:
+  name: servers
+  namespace: default
+spec:
+  forProvider:
+    name: Servers
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLANGroup
+metadata:
+  name: ams1
+  namespace: default
+spec:
+  forProvider:
+    name: AMS1 VLANs
+    siteIdRef:
+      name: ams1
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: VLAN
+metadata:
+  name: servers
+  namespace: default
+spec:
+  forProvider:
+    name: servers
+    vid: 100
+    groupIdRef:
+      name: ams1
+    roleIdRef:
+      name: servers
+    tenantIdRef:
+      name: acme
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Prefix
+metadata:
+  name: servers
+  namespace: default
+spec:
+  forProvider:
+    prefix: 10.20.0.0/24
+    description: Server network
+    # The scope: one of siteIdRef, locationIdRef, regionIdRef, siteGroupIdRef.
+    siteIdRef:
+      name: ams1
+    vrfIdRef:
+      name: blue
+    vlanIdRef:
+      name: servers
+    roleIdRef:
+      name: servers
+    tenantIdRef:
+      name: acme
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+# The next free address of the prefix, chosen by NetBox.
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: AvailableIPAddress
+metadata:
+  name: servers-gateway
+  namespace: default
+spec:
+  forProvider:
+    prefixIdRef:
+      name: servers
+    description: Gateway
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

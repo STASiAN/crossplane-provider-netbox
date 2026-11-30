@@ -1,0 +1,11 @@
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  name: core
+spec:
+  forProvider:
+    name: Core
+    colorHex: 9c27b0
+    description: Core network
+  providerConfigRef:
+    name: default

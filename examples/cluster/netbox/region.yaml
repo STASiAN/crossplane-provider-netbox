@@ -1,0 +1,35 @@
+# A region hierarchy with a site in it.
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Region
+metadata:
+  name: europe
+spec:
+  forProvider:
+    name: Europe
+  providerConfigRef:
+    name: default
+---
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Region
+metadata:
+  name: united-kingdom
+spec:
+  forProvider:
+    name: United Kingdom
+    parentRegionIdRef:
+      name: europe
+  providerConfigRef:
+    name: default
+---
+apiVersion: netbox.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  name: lon1
+spec:
+  forProvider:
+    name: LON1
+    status: active
+    regionIdRef:
+      name: united-kingdom
+  providerConfigRef:
+    name: default

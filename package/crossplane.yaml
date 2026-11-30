@@ -1,0 +1,15 @@
+apiVersion: meta.pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: crossplane-provider-netbox
+  annotations:
+    meta.crossplane.io/maintainer: STASiAN
+    meta.crossplane.io/source: github.com/STASiAN/crossplane-provider-netbox
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      Crossplane provider for NetBox, the network source of truth (IPAM and
+      DCIM), generated with upjet from the e-breuninger/netbox Terraform
+      provider.
+spec:
+  capabilities:
+    - SafeStart

@@ -1,0 +1,115 @@
+# A device with a management interface and its primary IP address. Uses the
+# site, tenant, VRF and tag of ipam.yaml.
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Manufacturer
+metadata:
+  name: acme-networks
+  namespace: default
+spec:
+  forProvider:
+    name: ACME Networks
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceRole
+metadata:
+  name: leaf
+  namespace: default
+spec:
+  forProvider:
+    name: Leaf
+    colorHex: 4caf50
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceType
+metadata:
+  name: sw-48
+  namespace: default
+spec:
+  forProvider:
+    model: SW-48
+    uHeight: 1
+    manufacturerIdRef:
+      name: acme-networks
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Device
+metadata:
+  name: leaf1
+  namespace: default
+spec:
+  forProvider:
+    name: leaf1
+    status: active
+    deviceTypeIdRef:
+      name: sw-48
+    roleIdRef:
+      name: leaf
+    siteIdRef:
+      name: ams1
+    tenantIdRef:
+      name: acme
+    tags:
+      - crossplane
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: DeviceInterface
+metadata:
+  name: leaf1-mgmt0
+  namespace: default
+spec:
+  forProvider:
+    name: mgmt0
+    type: 1000base-t
+    deviceIdRef:
+      name: leaf1
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: IPAddress
+metadata:
+  name: leaf1-mgmt
+  namespace: default
+spec:
+  forProvider:
+    ipAddress: 10.20.0.10/24
+    dnsName: leaf1.example.com
+    status: active
+    vrfIdRef:
+      name: blue
+    # The assignment: deviceInterfaceIdRef or virtualMachineInterfaceIdRef.
+    deviceInterfaceIdRef:
+      name: leaf1-mgmt0
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+# NetBox only accepts a primary IP that is assigned to an interface of the
+# device, so it is set once both exist.
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: PrimaryIP
+metadata:
+  name: leaf1
+  namespace: default
+spec:
+  forProvider:
+    deviceIdRef:
+      name: leaf1
+    ipAddressIdRef:
+      name: leaf1-mgmt
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

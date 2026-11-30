@@ -1,0 +1,32 @@
+# A custom field for sites and tenants, and a site that sets it. Custom field
+# values are strings; NetBox coerces numbers and booleans.
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: CustomField
+metadata:
+  name: cost-center
+  namespace: default
+spec:
+  forProvider:
+    name: cost_center
+    label: Cost center
+    type: text
+    objectTypes:
+      - dcim.site
+      - tenancy.tenant
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  name: fra1
+  namespace: default
+spec:
+  forProvider:
+    name: FRA1
+    customFields:
+      cost_center: CC-42
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

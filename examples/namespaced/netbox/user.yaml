@@ -1,0 +1,55 @@
+# A service account with an API token. NetBox returns the token secret only
+# once; it is written to the connection secret under `attribute.token`.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: svc-automation-password
+  namespace: default
+type: Opaque
+stringData:
+  password: Change-me-2-a-strong-password
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  name: automation
+  namespace: default
+spec:
+  forProvider:
+    name: automation
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  name: svc-automation
+  namespace: default
+spec:
+  forProvider:
+    username: svc-automation
+    passwordSecretRef:
+      name: svc-automation-password
+      key: password
+    groupIdsRefs:
+      - name: automation
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: netbox.m.crossplane.io/v1alpha1
+kind: Token
+metadata:
+  name: svc-automation
+  namespace: default
+spec:
+  forProvider:
+    description: Issued by Crossplane
+    userIdRef:
+      name: svc-automation
+  writeConnectionSecretToRef:
+    name: svc-automation-token
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
