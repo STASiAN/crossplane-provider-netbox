@@ -3,6 +3,7 @@ package clients
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/x509"
 	"encoding/hex"
 	"encoding/json"
 	"os"
@@ -45,6 +46,17 @@ const (
 	keySkipVersionCheck            = "skip_version_check"
 
 	pemPrefix = "-----BEGIN"
+
+	// maxCACertificateSize bounds the CA bundle: it is written to the pod's
+	// disk and read back whole by the Terraform provider.
+	maxCACertificateSize = 1 << 20
+
+	// The Terraform provider's client stores the timeout in a process-wide
+	// variable (go-openapi's DefaultTimeout), so the value of one
+	// ProviderConfig applies to the requests of all of them. The bounds keep
+	// a single ProviderConfig from making every request time out or hang.
+	minRequestTimeout = 5
+	maxRequestTimeout = 600
 )
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
@@ -89,9 +101,9 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 // connection time. Values may be given as strings, which is what templating a
 // Secret tends to produce: booleans and the timeout are parsed, `headers`
 // accepts a JSON object and `default_tags` a comma-separated list. The
-// provider reads `ca_cert_file` from a file: a path is passed through, while
-// PEM content (which is what a Secret usually holds) is written to a file
-// under dir first.
+// provider reads `ca_cert_file` from a file, so its PEM content is written to
+// a file under dir first. A path is rejected: the credentials would otherwise
+// choose which file of the pod the provider reads into memory.
 func providerConfiguration(creds map[string]any, dir string) (map[string]any, error) { //nolint:gocyclo // one short branch per attribute type
 	cfg := map[string]any{}
 	for _, k := range []string{keyServerURL, keyAPIToken} {
@@ -115,6 +127,9 @@ func providerConfiguration(creds map[string]any, dir string) (map[string]any, er
 		if err != nil {
 			return nil, errors.Wrapf(err, errFmtCredential, keyRequestTimeout)
 		}
+		if n < minRequestTimeout || n > maxRequestTimeout {
+			return nil, errors.Wrapf(errors.Errorf("expected a number of seconds between %d and %d, got %d", minRequestTimeout, maxRequestTimeout, n), errFmtCredential, keyRequestTimeout)
+		}
 		cfg[keyRequestTimeout] = n
 	}
 	if v, ok := creds[keyHeaders]; ok && v != nil {
@@ -132,9 +147,9 @@ func providerConfiguration(creds map[string]any, dir string) (map[string]any, er
 		cfg[keyDefaultTags] = t
 	}
 	if v, ok := creds[keyCACertFile].(string); ok && v != "" {
-		if !strings.HasPrefix(strings.TrimSpace(v), pemPrefix) {
-			cfg[keyCACertFile] = v
-			return cfg, nil
+		// The value is left out of the errors: it comes from a Secret.
+		if err := validateCACertificate(v); err != nil {
+			return nil, errors.Wrapf(err, errFmtCredential, keyCACertFile)
 		}
 		path, err := writeCACertificate(v, dir)
 		if err != nil {
@@ -214,11 +229,26 @@ func toStringList(v any) ([]any, error) {
 	return out, nil
 }
 
+// validateCACertificate accepts only PEM content holding at least one
+// certificate, of a bounded size.
+func validateCACertificate(pem string) error {
+	if !strings.HasPrefix(strings.TrimSpace(pem), pemPrefix) {
+		return errors.New("expected PEM-encoded certificates, a file path is not supported")
+	}
+	if len(pem) > maxCACertificateSize {
+		return errors.Errorf("expected at most %d bytes of PEM-encoded certificates, got %d", maxCACertificateSize, len(pem))
+	}
+	if !x509.NewCertPool().AppendCertsFromPEM([]byte(pem)) {
+		return errors.New("expected PEM-encoded certificates, found no valid certificate")
+	}
+	return nil
+}
+
 // writeCACertificate writes the PEM content to a file named after its digest,
 // so ProviderConfigs with different CAs do not overwrite each other's file.
 func writeCACertificate(pem, dir string) (string, error) {
 	sum := sha256.Sum256([]byte(pem))
-	path := filepath.Join(dir, "netbox-ca-"+hex.EncodeToString(sum[:8])+".pem")
+	path := filepath.Join(dir, "netbox-ca-"+hex.EncodeToString(sum[:])+".pem")
 	if b, err := os.ReadFile(path); err == nil && string(b) == pem { //nolint:gosec // the path is built from a digest
 		return path, nil
 	}

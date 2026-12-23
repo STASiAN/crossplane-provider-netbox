@@ -31,19 +31,21 @@ mirror the Terraform provider attributes:
 | `server_url` | string | URL of the NetBox instance, without `/api` (required) |
 | `api_token` | string | API token, v1 or v2 (`nbt_<key>.<token>`) (required) |
 | `allow_insecure_https` | bool | Accept invalid TLS certificates |
-| `ca_cert_file` | string | CA certificate to verify NetBox with |
+| `ca_cert_file` | string | PEM content of the CA certificates to verify NetBox with |
 | `headers` | object | Extra headers sent with every request |
-| `request_timeout` | number | HTTP request timeout in seconds (default 10) |
+| `request_timeout` | number | HTTP request timeout in seconds, 5 to 600 (default 10) |
 | `default_tags` | list of strings | Slugs of tags added to every object the provider manages |
 | `skip_version_check` | bool | Do not ask NetBox for its version |
 | `strip_trailing_slashes_from_url` | bool | Strip trailing slashes from `server_url` (default true) |
 
-`ca_cert_file` may hold either a path to a CA bundle readable by the provider
-pod, or the PEM content itself; PEM content is written to a file in the pod's
-temporary directory, because the Terraform provider only reads the CA from a
-file. Booleans and the timeout may also be given as strings (`"true"`,
-`"30"`), `headers` as a JSON object in a string and `default_tags` as a
-comma-separated string.
+`ca_cert_file` holds the PEM content itself (at least one certificate, at most
+1 MiB), not a path: a path is rejected. The content is written to a file in
+the pod's temporary directory, because the Terraform provider only reads the
+CA from a file. `request_timeout` outside 5 to 600 seconds is rejected: the
+Terraform provider's client keeps it in a process-wide setting, so the value
+of one `ProviderConfig` affects the requests of all of them. Booleans and the
+timeout may also be given as strings (`"true"`, `"30"`), `headers` as a JSON
+object in a string and `default_tags` as a comma-separated string.
 
 The Terraform provider asks NetBox for its version each time it is configured,
 which the controller does on every reconcile, only to warn about versions it
@@ -322,6 +324,18 @@ Managing the same property from two resources makes them fight: a `Device`
 that declares `tags` removes the tag a `DeviceTag` adds, so use one or the
 other for a device.
 
+## Security considerations
+
+- Do not set the `DEBUG` or `SWAGGER_DEBUG` environment variables on the
+  provider pod (e.g. through a `DeploymentRuntimeConfig`): they make the HTTP
+  client dump every request to the log, including the `Authorization` header,
+  that is the API tokens of all `ProviderConfig`s.
+- `IKEPolicy` `presharedKey`, `DataSource` `parameters` and `Webhook`
+  `additionalHeaders` are kept in plain text in `spec` and
+  `status.atProvider`, readable by anyone allowed to `get` these resources.
+  Restrict RBAC on them accordingly. Moving them to Secrets is a breaking API
+  change that is not made yet.
+
 ## Development
 
 ```bash
@@ -340,7 +354,10 @@ allow importing from another module, so `make generate` copies the sources of
 [`hack/sync-tf-provider.sh`](hack/sync-tf-provider.sh). To upgrade the
 Terraform provider, bump `TERRAFORM_PROVIDER_VERSION` in the `Makefile`, align
 the `go-netbox` and `go-openapi` versions in `go.mod` with the ones upstream
-pins, and run `make generate`.
+pins, record the commit of the new tag in
+[`third_party/terraform-provider-netbox/COMMIT`](third_party/terraform-provider-netbox/COMMIT)
+(the sync fails when the tag does not resolve to it, see the script's header),
+and run `make generate`.
 
 ## Releasing
 
